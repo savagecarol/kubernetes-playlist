@@ -1,0 +1,29 @@
+# ---- OS / editor noise ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Playlist planning source (private notes, not part of the course) ----
+Kubernetes_Playlist.xlsx
+Kubernetes_Playlist.xlsx.inspect.ndjson
+*.inspect.ndjson
+
+# ---- Secrets & cluster credentials (NEVER commit) ----
+.env
+.env.*
+*.key
+*.pem
+*.crt
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+secret-*.yaml
+*-secret.real.yaml
+
+# ---- Helm / tooling build output ----
+charts/*.tgz
+*.tgz
+.helm/
+tmp/

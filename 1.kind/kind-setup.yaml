@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# A 3-node Kind cluster: 1 control plane + 2 workers.
+#
+# This is the cluster we use for the rest of the playlist.
+#
+# Why two workers instead of one?
+#   - You can SEE the scheduler spread Pods across different nodes.
+#   - Lessons on DaemonSets, node labels, affinity and taints only make
+#     sense when there is more than one node to choose from.
+#
+# Each "node" here is really just a Docker container on your laptop
+# pretending to be a server. That is the whole trick behind Kind:
+# Kubernetes IN Docker.
+#
+# Create it with:
+#   kind create cluster --name k8s-playlist --config kind-setup.yaml
+# ---------------------------------------------------------------------------
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+  - role: control-plane            # The brain: API server, scheduler, etcd.
+  - role: worker                   # Runs your application Pods.
+  - role: worker                   # Runs your application Pods.
+
+# Optional: pin the Kubernetes version so your cluster matches the videos.
+# Leave it out and Kind uses the newest version it ships with.
+# Copy the exact image tag from the release notes of your Kind version:
+#   https://github.com/kubernetes-sigs/kind/releases
+#
+# nodes:
+#   - role: control-plane
+#     image: kindest/node:v1.34.0
+#   - role: worker
+#     image: kindest/node:v1.34.0

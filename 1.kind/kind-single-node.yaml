@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# The smallest possible Kind cluster: ONE node.
+#
+# That single node is both the control plane (the brain) and the worker
+# (where your Pods actually run). It starts in about 30 seconds and uses
+# the least memory, so it is perfect while you are just learning kubectl.
+#
+# Create it with:
+#   kind create cluster --name k8s-learn --config kind-single-node.yaml
+# ---------------------------------------------------------------------------
+
+kind: Cluster                      # The type of thing we are describing.
+apiVersion: kind.x-k8s.io/v1alpha4 # The version of Kind's config format.
+
+nodes:
+  - role: control-plane            # One node, doing both jobs.

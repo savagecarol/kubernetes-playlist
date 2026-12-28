@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# The same 3-node cluster, but prepared for real HTTP traffic.
+#
+# You do NOT need this one yet. We switch to it at video 23 (Ingress),
+# but it is here so you understand the problem early.
+#
+# THE PROBLEM
+#   Kind nodes are Docker containers. A Docker container's ports are sealed
+#   off from your laptop unless you open them when the container is created.
+#   So http://localhost does not reach anything inside the cluster,
+#   and you cannot add the opening later - you must recreate the cluster.
+#
+# THE FIX (two parts, both below)
+#   1. extraPortMappings - punch a hole from your laptop into the node,
+#      so localhost:80 arrives inside the cluster.
+#   2. node-labels: ingress-ready=true - most Ingress controllers only
+#      install themselves on a node carrying this label.
+#
+# Create it with:
+#   kind create cluster --name k8s-ingress --config kind-ingress-ready.yaml
+# ---------------------------------------------------------------------------
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+  - role: control-plane
+
+    # Part 2: tag this node so an Ingress controller will land here.
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+
+    # Part 1: open the doors.
+    # containerPort = the port inside the node (the cluster side)
+    # hostPort      = the port on your laptop (the side you type in a browser)
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
+
+  - role: worker
+  - role: worker
