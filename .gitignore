@@ -10,6 +10,9 @@ Kubernetes_Playlist.xlsx
 Kubernetes_Playlist.xlsx.inspect.ndjson
 *.inspect.ndjson
 
+# ---- Private teaching notes (my prep for each video — never published) ----
+_teaching-notes/
+
 # ---- Secrets & cluster credentials (NEVER commit) ----
 .env
 .env.*
